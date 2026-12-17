@@ -9,6 +9,7 @@ const transformCanvas = ref(null)
 const compositeCanvas = ref(null)
 const animationCanvas = ref(null)
 const ballCanvas = ref(null)
+const pixelCanvas = ref(null)
 let animationId = null
 let ballAnimationId = null
 
@@ -59,11 +60,28 @@ onMounted(() => {
 
     const imgCtx = imageCanvas.value.getContext('2d');
     const image = new Image();
+
+    const pixelCtx = pixelCanvas.value.getContext('2d')
     
     image.onload = () => {
         imgCtx.drawImage(image, 50, 50, 300, 200)
 
         imgCtx.drawImage(image, 0, 0, 100, 100, 400, 50, 150, 150)
+
+        pixelCtx.drawImage(image, 0, 0, 600, 400)
+
+        const imageData = pixelCtx.getImageData(0, 0, 600, 400)
+        const data = imageData.data
+        
+        for (let i = 0; i < data.length; i += 4) {
+            const gray = (data[i] + data[i + 1] + data[i + 2]) / 3
+        
+            data[i] = gray
+            data[i + 1] = gray
+            data[i + 2] = gray
+        }
+
+        pixelCtx.putImageData(imageData, 0, 0)
     };
 
     image.src = '/example.jpg'
@@ -188,4 +206,6 @@ onUnmounted(() => {
     <canvas width="600" height="400" ref="compositeCanvas"></canvas>
     <canvas width="600" height="200" ref="animationCanvas"></canvas>
     <canvas width="600" height="400" ref="ballCanvas"></canvas>
+    <h2 class="title is-4">Pixel manipulation</h2>
+    <canvas width="600" height="400" ref="pixelCanvas"></canvas>
 </template>
