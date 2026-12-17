@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
 const canvas = ref(null);
 const stylesCanvas = ref(null);
@@ -7,6 +7,8 @@ const textCanvas = ref(null)
 const imageCanvas = ref(null)
 const transformCanvas = ref(null)
 const compositeCanvas = ref(null)
+const animationCanvas = ref(null)
+let animationId = null
 
 onMounted(() => {
     const ctx = canvas.value.getContext('2d');
@@ -105,7 +107,32 @@ onMounted(() => {
     compositeCtx.clip()
     compositeCtx.fillRect(350, 50, 200, 200)
     compositeCtx.restore()
+
+    const animationCtx = animationCanvas.value.getContext('2d')
+    let x = 0
+
+    function animate() {
+        animationCtx.clearRect(0, 0, 600, 200)
+
+        animationCtx.fillStyle = 'blue'
+        animationCtx.fillRect(x, 75, 50, 50)
+
+        x = x + 2
+
+        if(x >= 550) {
+            x = 0
+        }
+
+        animationId = requestAnimationFrame(animate)
+        console.log('Animation running')
+    }
+
+    animate()
 });
+
+onUnmounted(() => {
+    cancelAnimationFrame(animationId)
+})
 </script>
 
 <template>
@@ -116,4 +143,5 @@ onMounted(() => {
     <canvas width="600" height="400" ref="imageCanvas"></canvas>
     <canvas width="400" height="600" ref="transformCanvas"></canvas>
     <canvas width="600" height="400" ref="compositeCanvas"></canvas>
+    <canvas width="600" height="200" ref="animationCanvas"></canvas>
 </template>
