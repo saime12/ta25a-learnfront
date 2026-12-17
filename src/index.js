@@ -1,11 +1,13 @@
 import { createApp } from 'vue';
 import { createMemoryHistory, createWebHashHistory, createWebHistory, createRouter } from 'vue-router';
-import Message from './pages/Message.vue';
+import App from './App.vue';
 
+import Message from './pages/Message.vue';
 import ToDo from './pages/ToDo.vue';
 import Modals from './pages/Modals.vue';
 import Important from './pages/Important.vue';
 import StarWars from './pages/StarWars.vue';
+import CanvasExample from './pages/CanvasExample.vue';
 
 const routes = [
   { 
@@ -32,6 +34,11 @@ const routes = [
     path: '/starwars',
     component: StarWars,
     name: 'StarWars'
+  },
+  {
+    path: '/canvas',
+    component: CanvasExample,
+    name: 'Canvas'
   }
 ];
 
@@ -39,8 +46,6 @@ export const router = createRouter({
   history: createWebHistory(),
   routes,
 });
-
-import App from './App.vue';
 
 const app = createApp(App);
 app.use(router);
