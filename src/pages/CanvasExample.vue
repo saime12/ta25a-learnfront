@@ -6,6 +6,7 @@ const stylesCanvas = ref(null);
 const textCanvas = ref(null)
 const imageCanvas = ref(null)
 const transformCanvas = ref(null)
+const compositeCanvas = ref(null)
 
 onMounted(() => {
     const ctx = canvas.value.getContext('2d');
@@ -80,6 +81,30 @@ onMounted(() => {
     transformCtx.scale(2, 2)
     transformCtx.fillRect(0, 0, 50, 50)
     transformCtx.restore()
+
+    const compositeCtx = compositeCanvas.value.getContext('2d')
+
+    compositeCtx.globalCompositeOperation = 'xor'
+
+    compositeCtx.fillStyle = 'blue'
+    compositeCtx.beginPath()
+    compositeCtx.arc(150, 150, 70, 0, 2 * Math.PI)
+    compositeCtx.fill()
+
+    compositeCtx.fillStyle = 'red'
+    compositeCtx.beginPath()
+    compositeCtx.arc(220, 150, 70, 0, 2 * Math.PI)
+    compositeCtx.fill()
+
+    compositeCtx.globalCompositeOperation = 'source-over'
+
+    compositeCtx.save()
+    compositeCtx.beginPath()
+    compositeCtx.fillStyle = 'yellow'
+    compositeCtx.arc(450, 150, 70, 0, 2 *Math.PI)
+    compositeCtx.clip()
+    compositeCtx.fillRect(350, 50, 200, 200)
+    compositeCtx.restore()
 });
 </script>
 
@@ -90,4 +115,5 @@ onMounted(() => {
     <canvas width="600" height="200" ref="textCanvas"></canvas>
     <canvas width="600" height="400" ref="imageCanvas"></canvas>
     <canvas width="400" height="600" ref="transformCanvas"></canvas>
+    <canvas width="600" height="400" ref="compositeCanvas"></canvas>
 </template>
