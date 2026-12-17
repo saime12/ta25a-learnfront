@@ -2,9 +2,11 @@
 import { ref, onMounted } from 'vue';
 
 const canvas = ref(null);
+const stylesCanvas = ref(null);
 
 onMounted(() => {
-    const ctx = canvas.value.getContext('2d')
+    const ctx = canvas.value.getContext('2d');
+    const stylesCtx = stylesCanvas.value.getContext('2d');
 
     ctx.fillStyle = 'green'
     ctx.fillRect(100, 100, 200, 100)
@@ -21,10 +23,26 @@ onMounted(() => {
     ctx.beginPath()
     ctx.arc(150, 300, 50, 0, 2 * Math.PI)
     ctx.fill()
-})
+
+    stylesCtx.fillStyle = 'blue'
+    stylesCtx.fillRect(50, 50, 150, 150)
+    stylesCtx.fillStyle = 'red'
+    stylesCtx.globalAlpha = 0.5
+    stylesCtx.fillRect(100, 100, 150, 150)
+
+    const gradient = stylesCtx.createLinearGradient(50, 300, 350, 300);
+
+    gradient.addColorStop(0, 'black')
+    gradient.addColorStop(1, 'white')
+
+    stylesCtx.globalAlpha = 1
+    stylesCtx.fillStyle = gradient
+    stylesCtx.fillRect(50, 300, 300, 100)
+});
 </script>
 
 <template>
     <h1 class="title">Canvas API Tutorial</h1>
     <canvas width="600" height="400" ref="canvas"></canvas>
+    <canvas width="400" height="600" ref="stylesCanvas"></canvas>
 </template>
