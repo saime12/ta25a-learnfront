@@ -5,6 +5,7 @@ const canvas = ref(null);
 const stylesCanvas = ref(null);
 const textCanvas = ref(null)
 const imageCanvas = ref(null)
+const transformCanvas = ref(null)
 
 onMounted(() => {
     const ctx = canvas.value.getContext('2d');
@@ -61,6 +62,24 @@ onMounted(() => {
     };
 
     image.src = '/example.jpg'
+
+    const transformCtx = transformCanvas.value.getContext('2d')
+
+    transformCtx.fillStyle = 'orange'
+    transformCtx.fillRect(50, 50, 100, 100)
+    transformCtx.fillStyle = 'purple'
+
+    transformCtx.save()
+    transformCtx.translate(250, 100)
+    transformCtx.rotate(45 * Math.PI / 180)
+    transformCtx.fillRect(0, 0, 100, 100)
+    transformCtx.restore()
+
+    transformCtx.save()
+    transformCtx.translate(50, 350)
+    transformCtx.scale(2, 2)
+    transformCtx.fillRect(0, 0, 50, 50)
+    transformCtx.restore()
 });
 </script>
 
@@ -70,4 +89,5 @@ onMounted(() => {
     <canvas width="400" height="600" ref="stylesCanvas"></canvas>
     <canvas width="600" height="200" ref="textCanvas"></canvas>
     <canvas width="600" height="400" ref="imageCanvas"></canvas>
+    <canvas width="400" height="600" ref="transformCanvas"></canvas>
 </template>
