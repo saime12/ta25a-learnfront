@@ -198,13 +198,21 @@ onUnmounted(() => {
 
 <template>
     <h1 class="title">Canvas API Tutorial</h1>
+    <h2 class="title is-4">Drawing shapes</h2>
     <canvas width="600" height="400" ref="canvas"></canvas>
+    <h2 class="title is-4">Applying styles and colors</h2>
     <canvas width="400" height="600" ref="stylesCanvas"></canvas>
+    <h2 class="title is-4">Drawing text</h2>
     <canvas width="600" height="200" ref="textCanvas"></canvas>
+    <h2 class="title is-4">Using images</h2>
     <canvas width="600" height="400" ref="imageCanvas"></canvas>
+    <h2 class="title is-4">Transformations</h2>
     <canvas width="400" height="600" ref="transformCanvas"></canvas>
+    <h2 class="title is-4">Compositing and clipping</h2>
     <canvas width="600" height="400" ref="compositeCanvas"></canvas>
+    <h2 class="title is-4">Basic animations</h2>
     <canvas width="600" height="200" ref="animationCanvas"></canvas>
+    <h2 class="title is-4">Advanced animations</h2>
     <canvas width="600" height="400" ref="ballCanvas"></canvas>
     <h2 class="title is-4">Pixel manipulation</h2>
     <canvas width="600" height="400" ref="pixelCanvas"></canvas>
