@@ -8,7 +8,9 @@ const imageCanvas = ref(null)
 const transformCanvas = ref(null)
 const compositeCanvas = ref(null)
 const animationCanvas = ref(null)
+const ballCanvas = ref(null)
 let animationId = null
+let ballAnimationId = null
 
 onMounted(() => {
     const ctx = canvas.value.getContext('2d');
@@ -124,14 +126,55 @@ onMounted(() => {
         }
 
         animationId = requestAnimationFrame(animate)
-        console.log('Animation running')
     }
 
     animate()
+
+    const ballCtx = ballCanvas.value.getContext('2d')
+    let ballX = 100
+    let ballY = 100
+    let vx = 3
+    let vy = 2
+    const gravity = 0.1
+
+    function animateBall() {
+        ballCtx.clearRect(0, 0, 600, 400)
+
+        ballCtx.save()
+        ballCtx.beginPath()
+        ballCtx.fillStyle = 'green'
+        ballCtx.arc(ballX, ballY, 25, 0, 2 *Math.PI)
+        ballCtx.fill()
+        ballCtx.restore()
+
+        ballX += vx
+        ballY += vy
+
+        vy = vy + gravity
+
+        if (ballX <= 25 || ballX >= 575) {
+            vx = -vx
+        }
+
+        if (ballY >= 375) {
+            ballY = 375
+            vy = -10
+        }
+        
+        if (ballY <= 25) {
+            ballY = 25
+            vy = Math.abs(vy)
+        }
+
+        ballAnimationId = requestAnimationFrame(animateBall)
+    }
+
+    animateBall()
 });
 
 onUnmounted(() => {
     cancelAnimationFrame(animationId)
+    cancelAnimationFrame(ballAnimationId)
 })
 </script>
 
@@ -144,4 +187,5 @@ onUnmounted(() => {
     <canvas width="400" height="600" ref="transformCanvas"></canvas>
     <canvas width="600" height="400" ref="compositeCanvas"></canvas>
     <canvas width="600" height="200" ref="animationCanvas"></canvas>
+    <canvas width="600" height="400" ref="ballCanvas"></canvas>
 </template>
