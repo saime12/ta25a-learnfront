@@ -4,11 +4,10 @@ import { ref, onMounted } from 'vue';
 const canvas = ref(null);
 const stylesCanvas = ref(null);
 const textCanvas = ref(null)
+const imageCanvas = ref(null)
 
 onMounted(() => {
     const ctx = canvas.value.getContext('2d');
-    const stylesCtx = stylesCanvas.value.getContext('2d');
-    const textCtx = textCanvas.value.getContext('2d');
 
     ctx.fillStyle = 'green'
     ctx.fillRect(100, 100, 200, 100)
@@ -26,6 +25,8 @@ onMounted(() => {
     ctx.arc(150, 300, 50, 0, 2 * Math.PI)
     ctx.fill()
 
+    const stylesCtx = stylesCanvas.value.getContext('2d');
+
     stylesCtx.fillStyle = 'blue'
     stylesCtx.fillRect(50, 50, 150, 150)
     stylesCtx.fillStyle = 'red'
@@ -41,12 +42,25 @@ onMounted(() => {
     stylesCtx.fillStyle = gradient
     stylesCtx.fillRect(50, 300, 300, 100)
 
+    const textCtx = textCanvas.value.getContext('2d');
+
     textCtx.fillStyle = 'blue'
     textCtx.font = '40px Arial'
     textCtx.fillText("hello canvas", 50, 100)
     textCtx.strokeStyle = 'red'
     textCtx.lineWidth = 2
     textCtx.strokeText("Canvas Api", 50, 160)
+
+    const imgCtx = imageCanvas.value.getContext('2d');
+    const image = new Image();
+    
+    image.onload = () => {
+        imgCtx.drawImage(image, 50, 50, 300, 200)
+
+        imgCtx.drawImage(image, 0, 0, 100, 100, 400, 50, 150, 150)
+    };
+
+    image.src = '/example.jpg'
 });
 </script>
 
@@ -55,4 +69,5 @@ onMounted(() => {
     <canvas width="600" height="400" ref="canvas"></canvas>
     <canvas width="400" height="600" ref="stylesCanvas"></canvas>
     <canvas width="600" height="200" ref="textCanvas"></canvas>
+    <canvas width="600" height="400" ref="imageCanvas"></canvas>
 </template>
